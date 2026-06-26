@@ -1,0 +1,65 @@
+{% extends 'base.html' %}
+{% block title %}Marketplace – FarmConnect{% endblock %}
+
+{% block content %}
+<section class="page-header">
+    <h1>Marketplace</h1>
+    <p>Browse fresh produce listed directly by Kenyan farmers</p>
+</section>
+
+<section class="marketplace-section">
+    <div class="section-container">
+
+        <!-- Category Filter -->
+        <div class="filter-bar">
+            <a href="{{ url_for('marketplace') }}" class="filter-btn {% if not selected_category %}active{% endif %}">All</a>
+            <a href="{{ url_for('marketplace', category='Vegetables') }}" class="filter-btn {% if selected_category == 'Vegetables' %}active{% endif %}">🥬 Vegetables</a>
+            <a href="{{ url_for('marketplace', category='Fruits') }}" class="filter-btn {% if selected_category == 'Fruits' %}active{% endif %}">🍎 Fruits</a>
+            <a href="{{ url_for('marketplace', category='Grains') }}" class="filter-btn {% if selected_category == 'Grains' %}active{% endif %}">🌾 Grains</a>
+            <a href="{{ url_for('marketplace', category='Dairy') }}" class="filter-btn {% if selected_category == 'Dairy' %}active{% endif %}">🥛 Dairy</a>
+            <a href="{{ url_for('marketplace', category='Poultry') }}" class="filter-btn {% if selected_category == 'Poultry' %}active{% endif %}">🐔 Poultry</a>
+            <a href="{{ url_for('marketplace', category='Other') }}" class="filter-btn {% if selected_category == 'Other' %}active{% endif %}">🌿 Other</a>
+        </div>
+
+        {% if products %}
+        <div class="products-grid">
+            {% for product in products %}
+            <div class="product-card">
+                <div class="product-category-tag">{{ product['category'] }}</div>
+                <div class="product-emoji">
+                    {% if product['category'] == 'Vegetables' %}🥬
+                    {% elif product['category'] == 'Fruits' %}🍎
+                    {% elif product['category'] == 'Grains' %}🌾
+                    {% elif product['category'] == 'Dairy' %}🥛
+                    {% elif product['category'] == 'Poultry' %}🐔
+                    {% else %}🌿{% endif %}
+                </div>
+                <h3>{{ product['name'] }}</h3>
+{% if product['description'] %}
+<p class="product-desc">{{ product['description'] }}</p>
+{% endif %}
+<p class="product-farmer">👨‍🌾 {{ product['farmer_name'] }}</p>
+<p class="product-location">📍 {{ product['location'] }}</p>
+<div class="product-footer">
+    <span class="product-price">KSh {{ "%.0f"|format(product['price']) }} / {{ product['unit'] }}</span>
+    <span class="product-qty">{{ "%.0f"|format(product['quantity']) }} {{ product['unit'] }}</span>
+</div>
+<a href="tel:{{ product['farmer_phone'] }}" class="btn-contact">📞 {{ product['farmer_phone'] or 'Contact Farmer' }}</a>
+            </div>
+            {% endfor %}
+        </div>
+        {% else %}
+        <div class="empty-state">
+            <span>🌱</span>
+            <h3>No products listed yet</h3>
+            <p>Be the first farmer to list produce in this category!</p>
+            {% if session.get('user_role') == 'farmer' %}
+            <a href="{{ url_for('add_product') }}" class="btn-primary">List Your Produce</a>
+            {% else %}
+            <a href="{{ url_for('register') }}" class="btn-primary">Register as a Farmer</a>
+            {% endif %}
+        </div>
+        {% endif %}
+    </div>
+</section>
+{% endblock %}

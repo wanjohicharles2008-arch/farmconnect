@@ -1,0 +1,131 @@
+{% extends 'base.html' %}
+{% block title %}FarmConnect – Farm Fresh, Direct to You{% endblock %}
+
+{% block content %}
+
+<!-- HERO -->
+<section class="hero">
+    <div class="hero-content">
+        <span class="hero-eyebrow">Kenya's #1 Farm-to-Buyer Platform</span>
+        <h1 class="hero-title">Fresh From the Farm.<br>Straight to Your Door.</h1>
+        <p class="hero-subtitle">FarmConnect removes the middleman so farmers earn more and buyers pay less — directly connecting Kenyan farmers to buyers across the country.</p>
+        <div class="hero-actions">
+            <a href="{{ url_for('marketplace') }}" class="btn-primary">Browse Produce</a>
+            <a href="{{ url_for('register') }}" class="btn-outline">I'm a Farmer →</a>
+        </div>
+    </div>
+    <div class="hero-visual">
+        <div class="hero-badge">
+            <span class="badge-icon">🌽</span>
+            <div>
+                <strong>500+</strong>
+                <span>Farmers Registered</span>
+            </div>
+        </div>
+        <div class="hero-badge">
+            <span class="badge-icon">🛒</span>
+            <div>
+                <strong>1,200+</strong>
+                <span>Happy Buyers</span>
+            </div>
+        </div>
+        <div class="hero-badge">
+            <span class="badge-icon">📍</span>
+            <div>
+                <strong>47</strong>
+                <span>Counties Covered</span>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="how-it-works">
+    <div class="section-container">
+        <h2 class="section-title">How FarmConnect Works</h2>
+        <div class="steps-grid">
+            <div class="step">
+                <div class="step-icon">👨‍🌾</div>
+                <h3>Farmer Lists Produce</h3>
+                <p>Farmers create an account and list their available produce with price, quantity, and location.</p>
+            </div>
+            <div class="step-arrow">→</div>
+            <div class="step">
+                <div class="step-icon">🔍</div>
+                <h3>Buyer Browses</h3>
+                <p>Buyers browse fresh produce listings filtered by category, county, or price.</p>
+            </div>
+            <div class="step-arrow">→</div>
+            <div class="step">
+                <div class="step-icon">🤝</div>
+                <h3>Direct Connection</h3>
+                <p>Buyer contacts the farmer directly — no brokers, no markups, fair prices for both.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- FEATURED PRODUCTS -->
+{% if products %}
+<section class="featured">
+    <div class="section-container">
+        <h2 class="section-title">Fresh Listings</h2>
+        <div class="products-grid">
+            {% for product in products %}
+            <div class="product-card">
+                <div class="product-category-tag">{{ product['category'] }}</div>
+                <div class="product-emoji">
+                    {% if product['category'] == 'Vegetables' %}🥬
+                    {% elif product['category'] == 'Fruits' %}🍎
+                    {% elif product['category'] == 'Grains' %}🌾
+                    {% elif product['category'] == 'Dairy' %}🥛
+                    {% elif product['category'] == 'Poultry' %}🐔
+                    {% else %}🌿{% endif %}
+                </div>
+                <h3>{{ product['name'] }}</h3>
+                <p class="product-farmer">by {{ product['farmer_name'] }}</p>
+                <p class="product-location">📍 {{ product['location'] }}</p>
+                <div class="product-footer">
+                    <span class="product-price">KSh {{ "%.0f"|format(product['price']) }} / {{ product['unit'] }}</span>
+                    <span class="product-qty">{{ "%.0f"|format(product['quantity']) }} {{ product['unit'] }} available</span>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        <div style="text-align:center; margin-top:2rem;">
+            <a href="{{ url_for('marketplace') }}" class="btn-primary">View All Produce</a>
+        </div>
+    </div>
+</section>
+{% endif %}
+
+<!-- WHY FARMCONNECT -->
+<section class="why-section">
+    <div class="section-container">
+        <h2 class="section-title">Why FarmConnect?</h2>
+        <div class="why-grid">
+            <div class="why-card">
+                <span>💰</span>
+                <h3>Farmers Earn More</h3>
+                <p>Farmers keep up to 40% more profit by selling directly without brokers taking a cut.</p>
+            </div>
+            <div class="why-card">
+                <span>🥦</span>
+                <h3>Fresher Produce</h3>
+                <p>Buyers get produce that goes straight from the farm — no sitting in warehouses for days.</p>
+            </div>
+            <div class="why-card">
+                <span>📱</span>
+                <h3>Easy to Use</h3>
+                <p>Simple platform designed for everyone — works on any device, no technical skills needed.</p>
+            </div>
+            <div class="why-card">
+                <span>🇰🇪</span>
+                <h3>Built for Kenya</h3>
+                <p>Designed around Kenyan farming realities — local counties, local crops, local prices.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+{% endblock %}

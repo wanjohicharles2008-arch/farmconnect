@@ -1,0 +1,52 @@
+{% extends 'base.html' %}
+{% block title %}My Products – FarmConnect{% endblock %}
+
+{% block content %}
+<section class="page-header">
+    <h1>🌾 My Listed Produce</h1>
+    <p>Manage the products you've listed on FarmConnect</p>
+</section>
+
+<section class="marketplace-section">
+    <div class="section-container">
+        <div style="text-align:right; margin-bottom:1.5rem;">
+            <a href="{{ url_for('add_product') }}" class="btn-primary">+ Add New Product</a>
+        </div>
+
+        {% if products %}
+        <div class="products-grid">
+            {% for product in products %}
+            <div class="product-card">
+                <div class="product-category-tag">{{ product['category'] }}</div>
+                <div class="product-emoji">
+                    {% if product['category'] == 'Vegetables' %}🥬
+                    {% elif product['category'] == 'Fruits' %}🍎
+                    {% elif product['category'] == 'Grains' %}🌾
+                    {% elif product['category'] == 'Dairy' %}🥛
+                    {% elif product['category'] == 'Poultry' %}🐔
+                    {% else %}🌿{% endif %}
+                </div>
+                <h3>{{ product['name'] }}</h3>
+                {% if product['description'] %}
+                <p class="product-desc">{{ product['description'] }}</p>
+                {% endif %}
+                <p class="product-location">📍 {{ product['location'] }}</p>
+                <div class="product-footer">
+                    <span class="product-price">KSh {{ "%.0f"|format(product['price']) }} / {{ product['unit'] }}</span>
+                    <span class="product-qty">{{ "%.0f"|format(product['quantity']) }} {{ product['unit'] }}</span>
+                </div>
+                <p style="font-size:0.75rem; color:#999; margin-top:0.5rem;">Listed: {{ product['created_at'][:10] }}</p>
+            </div>
+            {% endfor %}
+        </div>
+        {% else %}
+        <div class="empty-state">
+            <span>🌱</span>
+            <h3>You haven't listed any produce yet</h3>
+            <p>Start selling directly to buyers — no middlemen!</p>
+            <a href="{{ url_for('add_product') }}" class="btn-primary">List Your First Product</a>
+        </div>
+        {% endif %}
+    </div>
+</section>
+{% endblock %}

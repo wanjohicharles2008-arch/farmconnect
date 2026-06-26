@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}FarmConnect{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<nav class="navbar">
+    <div class="nav-container">
+        <a href="{{ url_for('index') }}" class="nav-logo">FarmConnect</a>
+        <div class="nav-links">
+            <a href="{{ url_for('marketplace') }}">Marketplace</a>
+            {% if session.get('user_id') %}
+                {% if session.get('user_role') == 'farmer' %}
+                    <a href="{{ url_for('add_product') }}">+ List Product</a>
+                    <a href="{{ url_for('my_products') }}">My Products</a>
+                {% endif %}
+                <a href="{{ url_for('logout') }}" class="btn-nav">Logout ({{ session.get('user_name') }})</a>
+            {% else %}
+                <a href="{{ url_for('login') }}">Login</a>
+                <a href="{{ url_for('register') }}" class="btn-nav">Get Started</a>
+            {% endif %}
+        </div>
+    </div>
+</nav>
+
+<div class="flash-messages">
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            {% for category, message in messages %}
+                <div class="flash flash-{{ category }}">{{ message }}</div>
+            {% endfor %}
+        {% endif %}
+    {% endwith %}
+</div>
+
+<main>
+    {% block content %}{% endblock %}
+</main>
+
+<footer class="footer">
+    <div class="footer-inner">
+        <p>FarmConnect &mdash; Connecting Kenya's farmers directly to buyers.</p>
+        <p style="margin-top:6px; font-size:0.8rem; opacity:0.6;">© 2026 FarmConnect. All rights reserved.</p>
+    </div>
+</footer>
+
+</body>
+</html>

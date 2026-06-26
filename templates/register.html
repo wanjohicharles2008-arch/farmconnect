@@ -1,0 +1,55 @@
+{% extends 'base.html' %}
+{% block title %}Create Account – FarmConnect{% endblock %}
+
+{% block content %}
+<section class="auth-section">
+    <div class="auth-card">
+        <div class="auth-logo"></div>
+        <h2>Join FarmConnect</h2>
+        <p class="auth-subtitle">Create your free account today</p>
+
+        <form method="POST" action="{{ url_for('register') }}">
+            <div class="form-group">
+                <label for="name">Full Name</label>
+                <input type="text" id="name" name="name" placeholder="e.g. John Kamau" required>
+            </div>
+            <div class="form-group">
+                <label for="email">Email Address</label>
+                <input type="email" id="email" name="email" placeholder="you@example.com" required>
+            </div>
+            <div class="form-group">
+                <label for="password">Password</label>
+                <input type="password" id="password" name="password" placeholder="Choose a strong password" required>
+            </div>
+            <div class="form-group">
+                <label for="phone">Phone Number</label>
+                <input type="number" id="phone" name="phone" placeholder="e.g. 0712 345 678" required>
+            </div>
+            <div class="form-group">
+                <label>I am a:</label>
+                <div class="role-selector">
+                    <label class="role-option">
+                        <input type="radio" name="role" value="farmer" required>
+                        <div class="role-box">
+                            <span>👨‍🌾</span>
+                            <strong>Farmer</strong>
+                            <small>I want to sell produce</small>
+                        </div>
+                    </label>
+                    <label class="role-option">
+                        <input type="radio" name="role" value="buyer">
+                        <div class="role-box">
+                            <span>🛒</span>
+                            <strong>Buyer</strong>
+                            <small>I want to buy produce</small>
+                        </div>
+                    </label>
+                </div>
+            </div>
+            <button type="submit" class="btn-submit">Create Account</button>
+        </form>
+
+        <p class="auth-switch">Already have an account? <a href="{{ url_for('login') }}">Log in</a></p>
+    </div>
+</section>
+{% endblock %}
